@@ -16,7 +16,7 @@ echo ""
 echo "--- 1. Binarios requeridos ---"
 for bin in ntfs-3g ntfsfix; do
   FOUND=""
-  for dir in /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin /usr/local/sbin; do
+  for dir in /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin /usr/local/sbin /opt/local/bin /opt/local/sbin; do
     if [[ -x "$dir/$bin" ]]; then
       FOUND="$dir/$bin"
       break
@@ -33,6 +33,8 @@ echo ""
 echo "--- 2. Extensión macFUSE ---"
 if [[ -d "/Library/Filesystems/macfuse.fs" ]]; then
   echo "  [OK] /Library/Filesystems/macfuse.fs instalado"
+elif [[ -d "/opt/local/Library/Filesystems/macfuse.fs" ]]; then
+  echo "  [AVISO] macFUSE en /opt/local/Library/Filesystems/macfuse.fs (falta enlace en /Library/Filesystems/macfuse.fs)"
 else
   echo "  [FALTA] macFUSE no parece estar instalado"
 fi

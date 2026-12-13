@@ -35,7 +35,7 @@ rotate_log_if_needed() {
 find_binary() {
   local name="$1"
   local candidate
-  for dir in /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin /usr/local/sbin; do
+  for dir in /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin /usr/local/sbin /opt/local/bin /opt/local/sbin; do
     candidate="${dir}/${name}"
     if [[ -x "$candidate" ]]; then
       if command -v perl >/dev/null 2>&1; then
@@ -98,7 +98,7 @@ NTFS3G_BIN="$(find_binary ntfs-3g || true)"
 NTFSFIX_BIN="$(find_binary ntfsfix || true)"
 
 if [[ -z "$NTFS3G_BIN" ]]; then
-  log "ERROR: No se encontró el binario ntfs-3g en /opt/homebrew ni en /usr/local."
+  log "ERROR: No se encontró el binario ntfs-3g en /opt/homebrew, /usr/local ni /opt/local."
   exit 1
 fi
 

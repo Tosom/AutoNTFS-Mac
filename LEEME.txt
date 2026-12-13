@@ -37,9 +37,14 @@ CÓMO INSTALAR (SE HACE UNA SOLA VEZ EN CADA MAC)
    - Reinicia y aprueba Benjamin Fleischer en Privacidad y Seguridad si aparece.
    - Asegúrate de completar el paso de Acceso total al disco (bash + ntfs-3g).
 
-A partir de ese momento NO necesitas abrir ninguna aplicación: conecta
-cualquier disco duro o pendrive NTFS y macOS lo montará automáticamente en
-lectura y escritura completas en 1-2 segundos.
+5. REINICIO Y USO:
+   - Al terminar todos los pasos, REINICIA el Mac para que macFUSE y los
+     permisos entren en vigor.
+   - Al conectar cualquier disco duro o pendrive NTFS, espera unos segundos
+     (2-5 s): macOS lo montará primero en solo lectura y AutoNTFS lo remontará
+     automáticamente en lectura y escritura completas (verás una notificación).
+
+A partir de ese momento NO necesitas abrir ninguna aplicación.
 
 DESINSTALACIÓN
 --------------

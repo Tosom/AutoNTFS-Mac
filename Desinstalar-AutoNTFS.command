@@ -36,15 +36,24 @@ if [[ -d "/Applications/AutoNTFS.app" ]]; then
 fi
 
 echo ""
-read -r -p "¿Quieres desinstalar también ntfs-3g-mac y macFUSE de Homebrew? (s/N): " REMOVE_BREW
-if [[ "$REMOVE_BREW" =~ ^[sSyY]$ ]]; then
+read -r -p "¿Quieres desinstalar también ntfs-3g y macFUSE (Homebrew / MacPorts)? (s/N): " REMOVE_PKG
+if [[ "$REMOVE_PKG" =~ ^[sSyY]$ ]]; then
   if [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
+    brew uninstall gromgit/fuse/ntfs-3g-mac 2>/dev/null || true
+    brew uninstall --cask macfuse 2>/dev/null || true
   elif [[ -x /usr/local/bin/brew ]]; then
     eval "$(/usr/local/bin/brew shellenv)"
+    brew uninstall gromgit/fuse/ntfs-3g-mac 2>/dev/null || true
+    brew uninstall --cask macfuse 2>/dev/null || true
   fi
-  brew uninstall gromgit/fuse/ntfs-3g-mac 2>/dev/null || true
-  brew uninstall --cask macfuse 2>/dev/null || true
+  if [[ -x /opt/local/bin/port ]]; then
+    if [[ -L /Library/Filesystems/macfuse.fs ]]; then
+      sudo rm -f /Library/Filesystems/macfuse.fs
+    fi
+    sudo /opt/local/bin/port -N uninstall ntfs-3g 2>/dev/null || true
+    sudo /opt/local/bin/port -N uninstall macfuse 2>/dev/null || true
+  fi
 fi
 
 echo ""

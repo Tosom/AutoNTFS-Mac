@@ -15,17 +15,53 @@ echo "Limpiando compilaciones anteriores..."
 rm -rf "$DIST_DIR"
 mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources" "$STAGE_DIR"
 
+SWIFTC_EXTRA_ARGS=()
+CLT_SWIFT_INC="/Library/Developer/CommandLineTools/usr/include/swift"
+VFS_TMP_DIR=""
+cleanup_vfs() {
+  if [[ -n "$VFS_TMP_DIR" && -d "$VFS_TMP_DIR" ]]; then
+    rm -rf "$VFS_TMP_DIR"
+  fi
+}
+trap cleanup_vfs EXIT
+
+if [[ -f "$CLT_SWIFT_INC/module.modulemap" && -f "$CLT_SWIFT_INC/bridging.modulemap" ]]; then
+  VFS_TMP_DIR="$(mktemp -d)"
+  : > "$VFS_TMP_DIR/empty.modulemap"
+  cat <<EOF > "$VFS_TMP_DIR/vfs.json"
+{
+  "version": 0,
+  "roots": [
+    {
+      "name": "$CLT_SWIFT_INC",
+      "type": "directory",
+      "contents": [
+        {
+          "name": "module.modulemap",
+          "type": "file",
+          "external-contents": "$VFS_TMP_DIR/empty.modulemap"
+        }
+      ]
+    }
+  ]
+}
+EOF
+  SWIFTC_EXTRA_ARGS+=(-vfsoverlay "$VFS_TMP_DIR/vfs.json")
+fi
+
 echo "Compilando binario Universal (arm64 + x86_64)..."
 swiftc "$SCRIPT_DIR/src/AutoNTFSApp.swift" \
   -target arm64-apple-macosx13.0 \
   -framework Cocoa \
   -O \
+  "${SWIFTC_EXTRA_ARGS[@]+"${SWIFTC_EXTRA_ARGS[@]}"}" \
   -o "$DIST_DIR/AutoNTFS-arm64"
 
 swiftc "$SCRIPT_DIR/src/AutoNTFSApp.swift" \
   -target x86_64-apple-macosx13.0 \
   -framework Cocoa \
   -O \
+  "${SWIFTC_EXTRA_ARGS[@]+"${SWIFTC_EXTRA_ARGS[@]}"}" \
   -o "$DIST_DIR/AutoNTFS-x86_64"
 
 lipo -create "$DIST_DIR/AutoNTFS-arm64" "$DIST_DIR/AutoNTFS-x86_64" \
