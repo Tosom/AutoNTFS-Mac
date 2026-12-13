@@ -1,0 +1,47 @@
+AutoNTFS Mac — Paquete Universal (Apple Silicon M3 + Intel)
+============================================================
+
+Destino configurado: Universal (Apple Silicon M3 + Intel x86_64)
+Solo discos externos: Sí
+Reparación segura ntfsfix: Activada
+Omitir archivo de hibernación Windows: Desactivado
+Visible en Finder y Escritorio: Sí
+Notificaciones de macOS: Activadas
+Icono opcional en barra de menú: Incluido (/Applications/AutoNTFS.app)
+Volúmenes excluidos: BOOTCAMP, Windows
+
+CÓMO INSTALAR (SE HACE UNA SOLA VEZ EN CADA MAC)
+------------------------------------------------
+1. Descomprime este archivo ZIP en tu Mac.
+2. Si macOS bloquea el archivo al hacer doble clic (Gatekeeper), abre Terminal
+   dentro de la carpeta descomprimida y ejecuta:
+
+     xattr -dr com.apple.quarantine . && chmod +x *.command && ./Instalar-AutoNTFS.command
+
+   (O haz clic derecho sobre Instalar-AutoNTFS.command -> Abrir).
+
+3. Al finalizar el instalador:
+   - Pulsa Intro cuando te pregunte si quieres abrir "Acceso total al disco"
+     y Finder: se abrirán las ventanas con "bash" y "ntfs-3g" seleccionados
+     para que los arrastres a la lista de Acceso total al disco y los actives.
+   - En Mac Intel: si es tu primera vez con macFUSE, ve a Ajustes del Sistema ->
+     Privacidad y Seguridad -> pulsa "Permitir" junto a Benjamin Fleischer
+     y reinicia el Mac una sola vez.
+
+4. En Mac Apple Silicon (M1-M4):
+   - Si es tu primera vez con macFUSE, apaga el Mac, mantén pulsado el botón
+     de encendido hasta ver "Opciones", entra en Utilidades -> Utilidad de
+     Seguridad de Arranque -> Seguridad reducida -> marca "Permitir
+     administración por parte del usuario de extensiones de kernel de
+     desarrolladores identificados".
+   - Reinicia y aprueba Benjamin Fleischer en Privacidad y Seguridad si aparece.
+   - Asegúrate de completar el paso de Acceso total al disco (bash + ntfs-3g).
+
+A partir de ese momento NO necesitas abrir ninguna aplicación: conecta
+cualquier disco duro o pendrive NTFS y macOS lo montará automáticamente en
+lectura y escritura completas en 1-2 segundos.
+
+DESINSTALACIÓN
+--------------
+Ejecuta Desinstalar-AutoNTFS.command en cualquier momento para retirar el
+servicio y volver al comportamiento estándar de macOS.
